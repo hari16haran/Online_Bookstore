@@ -1,0 +1,5 @@
+import { CheckCircle2 } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { formatPrice, type Order } from '../context/StoreContext';
+import BookCover from '../components/books/BookCover';
+export default function SuccessPage(){const order=(useLocation().state as {order?:Order})?.order;if(!order)return <main className="page-wrap"><h1>No recent purchase found</h1><Link to="/">Continue shopping</Link></main>;return <main className="success-page"><div className="success-card"><CheckCircle2 size={54}/><h1>Your purchase is successful</h1><p>Thank you for shopping with Book Worm. Your order has been confirmed.</p><div className="success-order">Order ID <b>{order.id}</b><span>{order.items.length} titles · {formatPrice(order.total)}</span></div><div className="success-books">{order.items.map(x=><div key={x.book.id}><BookCover book={x.book}/><span>{x.book.title}<small>by {x.book.author}</small><b>{formatPrice(x.book.price)}</b></span></div>)}</div><Link className="primary-btn" to="/">Continue your Shopping</Link><Link className="success-orders" to="/orders">View my orders</Link></div></main>}

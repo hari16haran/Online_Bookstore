@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import { books } from '../data/books';
+export default function WritersPage(){const writers=[...new Set(books.map(b=>b.author))];return <main className="page-wrap"><div className="page-title-row"><div><span className="eyebrow">DISCOVER AUTHORS</span><h1>My Writers</h1><p>Meet the voices behind your next favourite book.</p></div></div><div className="writers-grid">{writers.map((name,i)=><article className="writer-card" key={name}><div className="writer-avatar">{name.split(' ').map(x=>x[0]).join('')}</div><h3>{name}</h3><p>{books.filter(b=>b.author===name).map(b=>b.title).join(', ')}</p><Link to={`/?author=${encodeURIComponent(name)}`}>Explore books →</Link></article>)}</div></main>}
